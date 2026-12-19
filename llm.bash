@@ -2,7 +2,13 @@
 
 function key
 {
-	security find-generic-password -s $1 -w
+	# [[ -t 1 ]] \
+	# && log warning printing into terminal is disabled \
+	# || security find-generic-password -s $1 -w
+
+	[[ -t 1 ]] && local output=/dev/null \
+	           || local output=/dev/stdout
+	security find-generic-password -s $1 -w > $output
 }
 function llm
 {
@@ -23,6 +29,7 @@ function llm
 		just give the best answer you can with the information provided.
 		Each line should be less than 80 characters.
 		Lines are limited so do not waste them.
+		do not assume GNU, the main system is macOS, no American spelling
 	'
 	local data="$(jq -n '{
 		"stream": true,
@@ -93,6 +100,14 @@ function translate
 alias fr='translate -fr'
 alias de='translate -de'
 
+function colour
+{
+	llm -m gpt-5.4-mini "
+		add ansi colour codes to this text,
+		keep format give no explanations,
+		use blue instead cyan if possible but prefer purple orange green,
+		try use multiple colours instead of one colour over and over again" $@
+}
 
 function ask
 {
@@ -155,5 +170,5 @@ function ok
 	log debug executing $PURPLE$SUGGESTED_COMMAND
 	$SUGGESTED_COMMAND
 	COMMAND=$SUGGESTED_COMMAND
-	SUGGESTED_COMMAND=
+	unset SUGGESTED_COMMAND
 }

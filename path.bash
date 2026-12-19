@@ -56,23 +56,17 @@ alias sublime='/Applications/Sublime\ Text.app/Contents/SharedSupport/bin/subl'
 ################################################################################
 function paths
 {
-	echo $(repeat '-' 40)
-	echo 'current paths'
-	echo $(repeat '-' 40)
-	echo $PATH | tr ':' '\n'
-	echo $(repeat '-' 40)
-	echo built from
+	section built from
 	grep -e '^export PATH=' ~/.bashrc | bat --paging=never --file-name ~/.bashrc
 	grep -e '^export PATH=' ~/.profile | bat --paging=never --file-name ~/.profile
 	grep -e '^export PATH=' /etc/profile | bat --paging=never --file-name /etc/profile
 	grep -e '^export PATH=' /etc/bashrc | bat --paging=never --file-name /etc/bashrc
-	grep -e '^export PATH=' ${PROFILE}path.bash | bat --paging=never --file-name ${PROFILE}path.bash
+	grep -e '^addpath' ${PROFILE}path.bash | bat --paging=never --file-name ${PROFILE}path.bash
 	bat /etc/paths --paging=never
-	echo $(repeat '-' 40)
-	echo 'from /etc/paths.d/*'
-	echo $(repeat '-' 40)
+	section 'from /etc/paths.d/*'
 	bat /etc/paths.d/* --paging=never
-	echo
+	section 'current paths'
+	echo $PATH | tr ':' '\n'
 }
 # function paths
 # {

@@ -57,7 +57,8 @@ function hsl()
         r=$cc; g=$mm; b=$xx
     fi
 
-	local idx=$(bc -l <<< "36*$r + 6*$g + $b + 16")
+	# local idx=$(bc -l <<< "36*$r + 6*$g + $b + 16")
+	local idx=$((36 * r + 6 * g + b + 16))
 	echo -n $'\e[48;5;'$idx'm'
 
 	cc=$(printf %.0f $(bc -l <<< "($c + $m) * ($discrete-1)+1"))
@@ -179,7 +180,8 @@ function peach()
 
 	for (( row=0; row<${1:-1}; row++ ))
 	do
-		for col in $(seq 0 $(((hb-ha)/hs-1)))
+		# for col in $(seq 0 $(((hb-ha)/hs-1)))
+		for ((col=0; col<((hb-ha)/hs); col++))
 		do
 			# echo -n $h-$s-$l
 			h=$((ha+hs*col + RANDOM%(hs*2) - hs))

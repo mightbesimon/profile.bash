@@ -17,3 +17,14 @@ echo
 echo ┌──────┐
 echo ▌ exit ▐
 echo ▙▄▄▄▄▄▄▟
+
+echo
+echo $UNDERLINE'                     '$RESET
+echo $UNDERLINE$BG_RED$BR_WHITE$BOLD'▏     T I T L E     ▕'$RESET
+echo $'\e[53m''▏     ▕       ▏     ▕'$RESET
+echo '▏     ▕       ▏     ▕'
+echo '▏     ▕       ▏     ▕'
+echo '▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔'
+# echo $UNDERLINE'▏     ▕       ▏     ▕'$RESET
+echo
+echo $BG_BR_YELLOW$BLACK$BOLD'▞▗▘▞▗▘▞▗▘▞▗▘▞▗▘▞▗'$RESET

@@ -45,8 +45,8 @@ cd() {
 }
 # du() { command du -hd 0 -- * .??* | sort -h; }
 stat() { command stat -xt %FT%H:%M:%S "$@" && echo -n $CYAN && GetFileInfo "$@" 2> /dev/null; }
-tree() { command tree -aCFL 8 --filelimit 24 -I .git "$@" | sed 's/─ /─╸/'; }
-# tree() { command tree -aCFL 8 --filelimit 24 -I .git "$@" | sed 's/─ /─'$RED'╸'$RESET/; }
+# tree() { command tree -aCFL 8 --filelimit 24 -I .git "$@" | sed 's/─ /─╸/'; }
+tree() { command tree -aCFL 8 --filelimit 24 -I .git "$@" | sed 's/─ /─'$YELLOW'╸'$RESET/; }
 todo() { :; }
 mergedir() { todo; }
 terminal() { todo; } #reload, update
@@ -70,10 +70,11 @@ function profile
 # undo
 function disk
 {
-	[[ -z "$@" ]] && command du -hd 0 -- * | sort -h && return
-	[[ -z "$2" ]] && command du -hd 0 -- "$1/*" | sort -h && return
-	command du -h "$@" | sort -h
+	[[ -z "$@" ]] && command du -sh -- * | sort -h && return
+	[[ -z "$2" ]] && command du -sh -- "$1/*" | sort -h && return
+	command du -sh -- "$@" | sort -h
 }
+alias disk='dua interactive'
 function trash
 {
 	for item in "$@"
@@ -128,21 +129,11 @@ function brew
 			;;
 		uninstall)
 			command brew uninstall ${@:2}
-			command brew cleanup -n ${@:2}
+			command brew cleanup --dry-run ${@:2}
 			echo brew cleanup ${@:2}
 			;;
 		*) command brew "$@";;
 	esac
-}
-function pip
-{
-	PIP_PATH=$(command which pip)
-	[[ -z $PIP_PATH ]] && echo 'not inside virtual environment, use pip3' && return
-	# TODO check pipdeptree is in venv
-	# [[ $1 = tree ]] && which pipdeptree \
-	# 	|| (echo 'pipdeptree not installed anywhere' && return) \
-	# 	&& shift && pipdeptree $@ && return
-	command pip "$@"
 }
 function venv
 {

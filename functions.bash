@@ -39,12 +39,18 @@ function log
 	esac
 	echo $BOLD'┃'$RESET$BG_BR_BLACK $@ $RESET
 }
-
 alias log_debug='echo -n $BLUE && log'
 alias log_info='echo -n $GREEN && log'
 alias log_warn='echo -n $YELLOW && log'
 alias log_error='echo -n $RED && log'
 alias log_crit='echo -n $PURPLE && log'
+
+function section
+{
+	echo $FAINT$(repeat ▁ 80)$RESET
+	echo $FAINT'▏'$RESET$'\t'$@$'\r\e[80G'$FAINT'▕'$RESET
+	echo $FAINT$(repeat ▔ 80)$RESET
+}
 
 ################################################################
 #######                    easter egg                    #######
